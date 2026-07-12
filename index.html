@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth min-h-screen">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Anatomi 3D · Atlas Tubuh Manusia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar super tipis biar tetep clean */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 99px; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Animasi Transisi Halus Racikan AI */
+        .animasi-fade { animation: fxFade 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animasi-naik { animation: fxSlide 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes fxFade { from { opacity: 0; transform: scale(0.99); } to { opacity: 1; transform: scale(1); } }
+        @keyframes fxSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-[#05070c] text-slate-200 font-sans antialiased min-h-screen flex flex-col items-center justify-start selection:bg-blue-500/20">
+
+    <div id="box_dev" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-all duration-300">
+        <div class="bg-gradient-to-b from-[#0f1524] to-[#090d16] border border-slate-800/80 rounded-3xl p-5 w-full max-w-xs shadow-2xl text-center relative overflow-hidden animasi-fade">
+            <div class="absolute -right-6 -top-6 w-24 h-24 bg-blue-600/10 blur-2xl rounded-full"></div>
+            <div class="w-12 h-12 bg-blue-600/10 border border-blue-500/20 rounded-2xl mx-auto flex items-center justify-center text-xl mb-3">💻</div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500 block">Owner / Dev</span>
+            <h3 class="text-lg font-extrabold text-white mt-0.5">YanzSDump</h3>
+            <div class="mt-4 text-left space-y-2 text-xs border-t border-slate-800/60 pt-4">
+                <div class="bg-black/30 p-2.5 rounded-xl border border-slate-900/60">
+                    <span class="text-slate-500 block text-[9px] font-bold uppercase">Support Email</span>
+                    <a href="mailto:yandsggg@gmail.com" class="text-blue-400 font-medium hover:underline block mt-0.5">yandsggg@gmail.com</a>
+                </div>
+                <div class="bg-black/30 p-2.5 rounded-xl border border-slate-900/60">
+                    <span class="text-slate-500 block text-[9px] font-bold uppercase">Telegram</span>
+                    <a href="https://t.me/YanzThex" target="_blank" class="text-indigo-400 font-medium hover:underline block mt-0.5">t.me/YanzThex</a>
+                </div>
+            </div>
+            <button onclick="toggleDevModal(false)" class="w-full py-2 bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-semibold rounded-xl text-xs mt-4 transition-all duration-200">Tutup</button>
+        </div>
+    </div>
+
+    <div class="w-full min-h-screen bg-[#090d16] flex flex-col pb-12 animasi-fade">
+        
+        <header class="sticky top-0 z-50 backdrop-blur-lg bg-[#090d16]/90 border-b border-slate-900/80 px-4 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button onclick="toggleDevModal(true)" class="grid grid-cols-2 gap-1 p-2 rounded-xl bg-[#0d1322] border border-slate-800/70 hover:border-blue-500/40 active:scale-90 transition-all duration-200">
+                    <div class="w-1.5 h-1.5 rounded-sm bg-blue-400"></div>
+                    <div class="w-1.5 h-1.5 rounded-sm bg-slate-500"></div>
+                    <div class="w-1.5 h-1.5 rounded-sm bg-slate-500"></div>
+                    <div class="w-1.5 h-1.5 rounded-sm bg-blue-400"></div>
+                </button>
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🧬</span>
+                    <div>
+                        <h1 class="text-white font-extrabold text-sm tracking-tight leading-none">Anatomi<span class="text-blue-400">3D</span></h1>
+                        <span class="text-[9px] text-slate-500 font-bold uppercase tracking-wider block mt-0.5">Atlas by YanzSdev</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative w-40 sm:w-48">
+                <input id="cari_organ" type="text" placeholder="Cari organ..." class="w-full bg-black/40 text-slate-200 placeholder-slate-600 text-xs rounded-lg pl-7 pr-2 py-1.5 border border-slate-800/80 focus:border-blue-500/80 focus:outline-none transition-all duration-300" />
+                <span class="absolute left-2.5 top-2.5 text-[10px] text-slate-500">🔍</span>
+            </div>
+        </header>
+
+        <div class="p-4 space-y-5 flex-1 w-full max-w-7xl mx-auto">
+            
+            <section class="bg-gradient-to-r from-blue-600/10 to-indigo-600/5 border border-blue-500/10 rounded-2xl p-4 relative overflow-hidden animasi-naik">
+                <h2 class="text-base font-black text-white tracking-tight">Eksplorasi Internal Tubuh</h2>
+                <p class="text-slate-400 text-xs mt-1 leading-relaxed">Ketuk katalog organ di bawah untuk membedah data struktur anatomi klinis secara instan.</p>
+            </section>
+
+            <div class="w-full overflow-x-auto pb-1 no-scrollbar -mx-4 px-4 shrink-0">
+                <div class="flex gap-2 min-w-max">
+                    <button data-sys="all" class="btn-filter active px-4 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition-all duration-300 shadow-md shadow-blue-600/20">Semua</button>
+                    <button data-sys="rangka" class="btn-filter px-4 py-1.5 rounded-lg text-xs font-medium bg-[#0d1322] border border-slate-800 text-slate-400 active:bg-slate-800 transition-all duration-300">🦴 Rangka</button>
+                    <button data-sys="otot" class="btn-filter px-4 py-1.5 rounded-lg text-xs font-medium bg-[#0d1322] border border-slate-800 text-slate-400 active:bg-slate-800 transition-all duration-300">💪 Otot</button>
+                    <button data-sys="saraf" class="btn-filter px-4 py-1.5 rounded-lg text-xs font-medium bg-[#0d1322] border border-slate-800 text-slate-400 active:bg-slate-800 transition-all duration-300">🧠 Saraf</button>
+                    <button data-sys="peredaran" class="btn-filter px-4 py-1.5 rounded-lg text-xs font-medium bg-[#0d1322] border border-slate-800 text-slate-400 active:bg-slate-800 transition-all duration-300">❤️ Sirkulasi</button>
+                    <button data-sys="pernapasan" class="btn-filter px-4 py-1.5 rounded-lg text-xs font-medium bg-[#0d1322] border border-slate-800 text-slate-400 active:bg-slate-800 transition-all duration-300">🫁 Respirasi</button>
+                    <button data-sys="pencernaan" class="btn-filter px-4 py-1.5 rounded-lg text-xs font-medium bg-[#0d1322] border border-slate-800 text-slate-400 active:bg-slate-800 transition-all duration-300">🍽️ Digestif</button>
+                    <button data-sys="urinaria" class="btn-filter px-4 py-1.5 rounded-lg text-xs font-medium bg-[#0d1322] border border-slate-800 text-slate-400 active:bg-slate-800 transition-all duration-300">🧂 Urinaria</button>
+                </div>
+            </div>
+
+            <section id="panel_detail" class="bg-[#0b101d] rounded-2xl p-4 border border-slate-800/80 relative transition-all duration-300 shadow-xl">
+                <div class="flex items-start gap-3.5">
+                    <div id="det_ikon" class="text-3xl p-2.5 bg-black/40 border border-slate-800 rounded-xl transition-all duration-300">🧬</div>
+                    <div class="flex-1">
+                        <h3 id="det_nama" class="text-base font-extrabold text-white">Pilih Elemen</h3>
+                        <p id="det_fungsi" class="text-slate-400 text-xs mt-0.5 leading-normal">Pilih salah satu komponen dari list katalog di bawah untuk memunculkan ringkasan klinis.</p>
+                    </div>
+                </div>
+                <div id="det_extra" class="mt-3.5 grid grid-cols-1 md:grid-cols-2 gap-3 border-t border-slate-800/50 pt-3 hidden animasi-naik">
+                    </div>
+            </section>
+
+            <section class="space-y-2.5">
+                <div class="flex justify-between items-center px-1">
+                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">📋 Katalog Organ</span>
+                    <span id="label_total" class="text-[9px] font-bold text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/10">0 Data</span>
+                </div>
+                <div id="box_grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5">
+                    </div>
+            </section>
+
+            <section id="zona_kuis" class="bg-gradient-to-b from-[#0b101d] to-[#090d16] rounded-2xl p-4 border border-slate-800/80 mt-2 shadow-lg w-full">
+                <div class="flex items-center justify-between border-b border-slate-800/60 pb-2 mb-3.5">
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg">🎓</span>
+                        <div>
+                            <h4 class="text-xs font-bold text-white">Evaluasi Medis Berkala</h4>
+                            <p class="text-[9px] text-slate-500">Target kelulusan mutlak: 100 Poin</p>
+                        </div>
+                    </div>
+                    <span class="text-[9px] font-bold text-slate-400 bg-black/40 px-2 py-0.5 rounded border border-slate-800">50 Soal</span>
+                </div>
+                <div id="konten_kuis" class="transition-all duration-300">
+                    </div>
+            </section>
+
+            <footer class="text-center text-[10px] text-slate-600 border-t border-slate-900/60 pt-5 pb-2">
+                <p class="font-bold text-slate-500">🧬 Anatomi By YanzSdev</p>
+                <p class="opacity-50 mt-0.5">Mobile & Desktop Responsive Viewport Architecture · Clean Code</p>
+            </footer>
+
+        </div>
+    </div>
+
+    <script>
+        const list_organ = [
+            { id: 'otak', nama: 'Otak', ikon: '🧠', sistem: 'saraf', fungsi: 'Pusat kendali tubuh, mengatur pikiran, gerakan, dan memori.', detail: 'Massa jaringan saraf terbesar, terlindung kranium, mengonsumsi 20% energi oksigen seluruh tubuh.' },
+            { id: 'jantung', nama: 'Jantung', ikon: '❤️', sistem: 'peredaran', fungsi: 'Memompa darah kaya oksigen ke seluruh sirkulasi sistemik.', detail: 'Terdiri dari 4 ruang fungsional, berdetak ritmis konstan di bawah kendali nodus sinoatrial.' },
+            { id: 'paru-paru', nama: 'Paru-paru', ikon: '🫁', sistem: 'pernapasan', fungsi: 'Pertukaran gas oksigen dengan karbon dioksida.', detail: 'Berpori elastis, dilapisi membran pleura ganda, menampung kluster alveolus makroskopis.' },
+            { id: 'hati', nama: 'Hati', ikon: '🧫', sistem: 'pencernaan', fungsi: 'Detoksifikasi zat kimia, sintesis protein, produksi empedu.', detail: 'Kelenjar internal terbesar, memproses glikogen serta memiliki kemampuan regenerasi sel hepatosit.' },
+            { id: 'ginjal', nama: 'Ginjal', ikon: '𫘘', sistem: 'urinaria', fungsi: 'Filtrasi sisa metabolisme darah untuk memproduksi urine.', detail: 'Mengandung jutaan unit nefron penyaring, meregulasi osmolaritas tekanan sirkulasi plasma darah.' },
+            { id: 'lambung', nama: 'Lambung', ikon: '🥘', sistem: 'pencernaan', fungsi: 'Pemecahan zat makanan secara kimiawi dan mekanis.', detail: 'Menyekresi asam klorida pekat (HCl) pH ekstrem dan enzim proteolitik pepsin lambung.' },
+            { id: 'usus-halus', nama: 'Usus Halus', ikon: '🌀', sistem: 'pencernaan', fungsi: 'Absorpsi utama nutrisi sereal makro dan mikro.', detail: 'Terbagi atas duodenum, jejunum, ileum dengan permukaan dalam vili penyerap super luas.' },
+            { id: 'pankreas', nama: 'Pankreas', ikon: '🍣', sistem: 'pencernaan', fungsi: 'Sekresi hormon pengatur gula darah dan enzim pencernaan.', detail: 'Memiliki fungsi eksokrin cairan bikarbonat dan endokrin pulau Langerhans (Insulin).' },
+            { id: 'limpa', nama: 'Limpa', ikon: '🥩', sistem: 'peredaran', fungsi: 'Destruksi eritrosit tua dan pertahanan imun sekunder.', detail: 'Berada di kuadran kiri atas abdomen, kaya akan sinusoid pembuluh darah pertahanan lisosom.' },
+            { id: 'kandung-empedu', nama: 'Kantung Empedu', ikon: '🫗', sistem: 'pencernaan', fungsi: 'Konsentrasi dan penyimpanan cairan empedu hepar.', detail: 'Organ berbentuk kantung pir kecil yang merespons hormon CCK untuk emulsifikasi lemak usus.' },
+            { id: 'usus-besar', nama: 'Usus Besar', ikon: '🧻', sistem: 'pencernaan', fungsi: 'Reabsorpsi air sisa kimo dan pembentukan feses.', detail: 'Mempunyai kolonisasi bakteri selulosa simbiotik melimpah untuk sintesis vitamin K.' },
+            { id: 'tulang-rusuk', nama: 'Tulang Rusuk', ikon: '🦴', sistem: 'rangka', fungsi: 'Proteksi struktur organ dalam rongga dada.', detail: 'Struktur sangkar toraks artikulasi kostae elastis pelindung miokardium paru.' },
+            { id: 'tengkorak', nama: 'Tengkorak', ikon: '💀', sistem: 'rangka', fungsi: 'Proteksi ensefalon otak dan fiksasi sensorik wajah.', detail: 'Sistem sambungan tulang keras tipe sutura kaku tak bergerak penyusun ruang kranium.' },
+            { id: 'femur', nama: 'Femur', ikon: '🦴', sistem: 'rangka', fungsi: 'Penopang beban lokomosi mekanis tungkai bawah.', detail: 'Tulang pipa terpadat terpanjang tubuh, menahan tekanan tumpuan kompresi massa muskular.' },
+            { id: 'vertebra', nama: 'Vertebra', ikon: '📏', sistem: 'rangka', fungsi: 'Poros aksial tubuh pelindung medula spinalis.', detail: 'Rangkaian kolumna bersegmen bantalan diskus intervertebral peredam kejut mekanis.' },
+            { id: 'lidah', nama: 'Lidah', ikon: '👅', sistem: 'saraf', fungsi: 'Kemoreseptor rasa gustatori dan artikulasi bicara.', detail: 'Otot skelet intrinsik bermukosa papila sensorik pengecap interaksi molekul kimia.' },
+            { id: 'mata', nama: 'Mata', ikon: '👁️', sistem: 'saraf', fungsi: 'Fotoreseptor konversi cahaya menjadi impuls visual.', detail: 'Dilengkapi lensa refraksi cembung otomatis otomatis serta lapisan saraf peka retina.' },
+            { id: 'telinga', nama: 'Telinga', ikon: '👂', sistem: 'saraf', fungsi: 'Mekanoreseptor akustik pendengaran dan statosista.', detail: 'Dilengkapi tulang osikel osilasi osilasi martil landasan sanggurdi menuju koklea cair.' }
+        ];
+
+        let target_aktif = null; let filter_aktif = 'all';
+        let nomor_soal = 0; let point_benar = 0; let kuis_lock = false;
+
+        function toggleDevModal(status) {
+            document.getElementById('box_dev').style.display = status ? 'flex' : 'none';
+        }
+
+        function muatKatalogGrid() {
+            const wadah = document.getElementById('box_grid');
+            const disaring = filter_aktif === 'all' ? list_organ : list_organ.filter(o => o.sistem === filter_aktif);
+            document.getElementById('label_total').textContent = disaring.length + ' Item';
+            
+            let template_html = '';
+            disaring.forEach(org => {
+                const cek_aktif = target_aktif === org.id;
+                template_html += `
+                    <div onclick="eksekusiKlikOrgan('${org.id}')" class="p-3 border rounded-xl text-center cursor-pointer active:scale-95 transition-all duration-300 transform hover:-translate-y-0.5 ${cek_aktif ? 'bg-blue-500/10 border-blue-500 ring-1 ring-blue-500/30' : 'bg-[#0f1524]/60 border-slate-800/80'} animasi-fade">
+                        <div class="text-2xl">${org.ikon}</div>
+                        <div class="text-xs font-bold text-slate-200 mt-1 truncate">${org.nama}</div>
+                        <div class="text-[9px] text-slate-500 font-bold tracking-wider uppercase mt-0.5">${org.sistem}</div>
+                    </div>`;
+            });
+            wadah.innerHTML = template_html;
+        }
+
+        function eksekusiKlikOrgan(id) {
+            const data = list_organ.find(o => o.id === id); if(!data) return;
+            target_aktif = id;
+            
+            const panel = document.getElementById('panel_detail');
+            panel.style.opacity = 0.4;
+            
+            setTimeout(() => {
+                document.getElementById('det_ikon').textContent = data.ikon;
+                document.getElementById('det_nama').textContent = data.nama;
+                document.getElementById('det_fungsi').textContent = data.fungsi;
+                
+                const extra = document.getElementById('det_extra');
+                extra.classList.remove('hidden');
+                extra.innerHTML = `
+                    <div class="bg-black/30 border border-slate-900 rounded-lg p-2 text-xs animasi-naik">
+                        <span class="text-slate-500 font-bold uppercase tracking-wide block text-[9px]">Regio Sistem</span>
+                        <span class="text-blue-400 font-semibold capitalize">${data.sistem}</span>
+                    </div>
+                    <div class="bg-black/30 border border-slate-900 rounded-lg p-2 text-xs animasi-naik">
+                        <span class="text-slate-500 font-bold uppercase tracking-wide block text-[9px]">Data Medis Detil</span>
+                        <span class="text-slate-300 block mt-0.5 leading-relaxed">${data.detail}</span>
+                    </div>`;
+                panel.style.opacity = 1;
+            }, 50);
+            
+            muatKatalogGrid();
+        }
+
+        document.querySelectorAll('.btn-filter').forEach(tombol => {
+            tombol.addEventListener('click', () => {
+                document.querySelectorAll('.btn-filter').forEach(b => b.className = "btn-filter px-4 py-1.5 rounded-lg text-xs font-medium bg-[#0d1322] border border-slate-800 text-slate-400 active:bg-slate-800 transition-all");
+                tombol.className = "btn-filter active px-4 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition-all shadow-md shadow-blue-600/20";
+                filter_aktif = tombol.dataset.sys;
+                muatKatalogGrid();
+            });
+        });
+
+        document.getElementById('cari_organ').addEventListener('input', (e) => {
+            const kunci = e.target.value.toLowerCase().trim();
+            const elemen_kartu = document.getElementById('box_grid').children;
+            list_organ.forEach((org, index) => {
+                if(elemen_kartu[index]) {
+                    elemen_kartu[index].style.display = org.nama.toLowerCase().includes(kunci) ? '' : 'none';
+                }
+            });
+        });
+
+        // 50 INTERNAL BANK SOAL
+        const bank_soal = [
+            { q: 'Organ yang memompa darah ke sirkulasi tubuh?', opsi: ['Jantung', 'Paru', 'Hati', 'Limpa'], jawaban: 0 },
+            { q: 'Filtrasi plasma metabolik primer terjadi di?', opsi: ['Empedu', 'Lambung', 'Ginjal', 'Usus'], jawaban: 2 },
+            { q: 'Pusat integrasi memori, kognitif dan saraf?', opsi: ['Saraf Tulang', 'Otak', 'Hipofisis', 'Mata'], jawaban: 1 },
+            { q: 'Proteksi tubuh terluar dari paparan eksternal?', opsi: ['Kulit', 'Fasia', 'Dermis', 'Epidermis'], jawaban: 0 },
+            { q: 'Pertukaran respirasi oksigen karbon dioksida?', opsi: ['Trakea', 'Faring', 'Alveolus Paru', 'Bronkus'], jawaban: 2 },
+            { q: 'Sekresi cairan empedu diproduksi massal oleh?', opsi: ['Kantung empedu', 'Hati (Hepar)', 'Duodenum', 'Pankreas'], jawaban: 1 },
+            { q: 'Asam Hidroklorida pekat (HCl) disintesis di?', opsi: ['Kolon', 'Duodenum', 'Lambung', 'Ileum'], jawaban: 2 },
+            { q: 'Penyerapan sari makronutrisi makanan esensial?', opsi: ['Usus Halus', 'Usus Besar', 'Rektum', 'Sekum'], jawaban: 0 },
+            { q: 'Sintesis insulin hormon endokrin diproduksi di?', opsi: ['Tiroid', 'Pankreas', 'Timus', 'Adrenal'], jawaban: 1 },
+            { q: 'Tulang penyusun paha terpanjang tubuh manusia?', opsi: ['Tibia', 'Fibula', 'Femur', 'Patella'], jawaban: 2 },
+            { q: 'Destruksi sel darah merah tua dilakukan di?', opsi: ['Limpa', 'Sumsum', 'Hati', 'Jantung'], jawaban: 0 },
+            { q: 'Fungsi utama reabsorpsi cairan sisa kimo usus?', opsi: ['Usus Besar', 'Lambung', 'Yeyunum', 'Duodenum'], jawaban: 0 },
+            { q: 'Berapakah pasang jumlah rusuk sejati sangkar dada?', opsi: ['10 Pasang', '12 Pasang', '7 Pasang', '5 Pasang'], jawaban: 1 },
+            { q: 'Tulang pelindung ensefalon otak kranial?', opsi: ['Vertebra', 'Tengkorak', 'Skapula', 'Klavikula'], jawaban: 1 },
+            { q: 'Total segmentasi kolumna ruas vertebra manusia?', opsi: ['23 ruas', '33 ruas', '28 ruas', '36 ruas'], jawaban: 1 },
+            { q: 'Organ kemoreseptor zat larut rasa gustatori?', opsi: ['Hidung', 'Lidah', 'Kulit', 'Palatum'], jawaban: 1 },
+            { q: 'Lapisan peka cahaya fotoreseptor retina mata?', opsi: ['Retina', 'Kornea', 'Iris', 'Sklera'], jawaban: 0 },
+            { q: 'Tiga tulang pendengaran osikel berada di dalam?', opsi: ['Telinga Luar', 'Telinga Tengah', 'Koklea', 'Labirin'], jawaban: 1 },
+            { q: 'Katup penutup saluran pernapasan saat menelan?', opsi: ['Epiglotis', 'Laring', 'Faring', 'Esofagus'], jawaban: 0 },
+            { q: 'Saluran maskular penghubung faring ke lambung?', opsi: ['Trakea', 'Esofagus', 'Intestinum', 'Ureter'], jawaban: 1 },
+            { q: 'Pembuluh darah bertekanan tinggi keluar jantung?', opsi: ['Vena', 'Kapiler', 'Arteri / Aorta', 'Venula'], jawaban: 2 },
+            { q: 'Pembuluh darah balik menuju serambi jantung?', opsi: ['Vena', 'Arteri', 'Arteriol', 'Aorta'], jawaban: 0 },
+            { q: 'Unit fungsional mikroskopis penyusun ginjal?', opsi: ['Neuron', 'Nefron', 'Alveolus', 'Lobulus'], jawaban: 1 },
+            { q: 'Unit sel fungsional konduksi sistem saraf?', opsi: ['Nefron', 'Neuron', 'Glia', 'Sinaps'], jawaban: 1 },
+            { q: 'Cairan pelumas gesekan sendi gerak diartrosis?', opsi: ['Limfa', 'Sinovial', 'Plasma', 'Pleura'], jawaban: 1 },
+            { q: 'Hormon pemicu respon darurat "fight or flight"?', opsi: ['Tiroksin', 'Adrenalin', 'Insulin', 'Melatonin'], jawaban: 1 },
+            { q: 'Jaringan ikat penghubung tulang dengan otot?', opsi: ['Ligamen', 'Tendon', 'Kartilago', 'Fasia'], jawaban: 1 },
+            { q: 'Jaringan ikat fiksasi antar tulang dengan tulang?', opsi: ['Tendon', 'Ligamen', 'Fasia', 'Sendi'], jawaban: 1 },
+            { q: 'Sel darah pembawa hemoglobin pengikat oksigen?', opsi: ['Eritrosit', 'Leukosit', 'Trombosit', 'Monosit'], jawaban: 0 },
+            { q: 'Sel darah agen pertahanan fagositosis fagosit?', opsi: ['Eritrosit', 'Leukosit', 'Trombosit', 'Plasma'], jawaban: 1 },
+            { q: 'Komponen darah primer pembekuan luka koagulasi?', opsi: ['Eritrosit', 'Trombosit', 'Leukosit', 'Serum'], jawaban: 1 },
+            { q: 'Kelenjar master otak pengontrol endokrin?', opsi: ['Tiroid', 'Hipofisis / Pituitari', 'Adrenal', 'Timus'], jawaban: 1 },
+            { q: 'Pusat regulasi homeostasis suhu internal tubuh?', opsi: ['Talamus', 'Hipotalamus', 'Serebelum', 'Medula'], jawaban: 1 },
+            { q: 'Bagian otak pengendali koordinasi motorik keseimbangan?', opsi: ['Serebrum', 'Serebelum (Otak Kecil)', 'Pons', 'Medula'], jawaban: 1 },
+            { q: 'Selaput tri-lapis pelindung otak meninges?', opsi: ['Perikardium', 'Meninges', 'Pleura', 'Peritoneum'], jawaban: 1 },
+            { q: 'Bagian mata pengatur diameter intensitas pupil?', opsi: ['Kornea', 'Iris', 'Retina', 'Sklera'], jawaban: 1 },
+            { q: 'Saluran pembuangan urine keluar dari kandung kemih?', opsi: ['Ureter', 'Uretra', 'Vas deferens', 'Tuba'], jawaban: 1 },
+            { q: 'Saluran ganda dari ginjal menuju kandung kemih?', opsi: ['Uretra', 'Ureter', 'Uterus', 'Epididimis'], jawaban: 1 },
+            { q: 'Tipe persendian sendi bahu panggul segala arah?', opsi: ['Sendi Engsel', 'Sendi Peluru', 'Sendi Pelana', 'Sendi Putar'], jawaban: 1 },
+            { q: 'Tipe persendian siku lutut pergerakan searah?', opsi: ['Sendi Putar', 'Sendi Engsel', 'Sendi Geser', 'Sendi Kondiloid'], jawaban: 1 },
+            { q: 'Otot dinding jantung berkarakter tak sadar?', opsi: ['Otot Lurik', 'Otot Polos', 'Otot Jantung / Miokardium', 'Otot Skelet'], jawaban: 2 },
+            { q: 'Otot organ dalam vaskular berlapis lambung usus?', opsi: ['Otot Polos', 'Otot Lurik', 'Otot Jantung', 'Otot Rangka'], jawaban: 0 },
+            { q: 'Protein kontraktil mikro penyusun miofibril otot?', opsi: ['Aktin & Miosin', 'Kolagen', 'Keratin', 'Albumin'], jawaban: 0 },
+            { q: 'Tulang tempurung penutup lutut artikulasi kaki?', opsi: ['Femur', 'Patella', 'Tarsal', 'Klavikula'], jawaban: 1 },
+            { q: 'Penyusun utama matriks tulang keras fiksasi kalsium?', opsi: ['Kalsium Fosfat', 'Kalium Klorida', 'Natrium', 'Zat Besi'], jawaban: 0 },
+            { q: 'Volume udara normal inspirasi ekspirasi biasa?', opsi: ['Udara Residu', 'Volume Tidal', 'Kapasitas Vital', 'Komplemen'], jawaban: 1 },
+            { q: 'Enzim pemecah amilum karbohidrat di mulut?', opsi: ['Pepsin', 'Amilase / Ptialin', 'Lipase', 'Renin'], jawaban: 1 },
+            { q: 'Bagian usus halus muara duktus koledokus empedu?', opsi: ['Duodenum (Duabelas Jari)', 'Yeyunum', 'Ileum', 'Kolon'], jawaban: 0 },
+            { q: 'Katup penahan kimo usus kembali ke lambung?', opsi: ['Sfingter Pilorus', 'Sfingter Kardia', 'Katup Mitral', 'Sfingter Ani'], jawaban: 0 },
+            { q: 'Bakteri mikroflora usus simbiotik vitamin K?', opsi: ['Lactobacillus', 'Escherichia coli', 'Salmonella', 'Amoeba'], jawaban: 1 }
+        ];
+
+        function jalankanSistemKuis() {
+            const area = document.getElementById('konten_kuis');
+            const maks_soal = bank_soal.length;
+            
+            if (nomor_soal >= maks_soal) {
+                const total_nilai = Math.round((point_benar / maks_soal) * 100);
+                area.innerHTML = `
+                    <div class="text-center py-4 space-y-3 animasi-naik">
+                        <div class="text-3xl">${total_nilai === 100 ? '👑' : '🎉'}</div>
+                        <h4 class="text-sm font-bold text-white">Evaluasi Selesai!</h4>
+                        <div class="inline-block px-4 py-1.5 bg-black/40 border border-slate-800 rounded-xl shadow-inner">
+                            <span class="text-[10px] text-slate-500 block uppercase font-bold">Skor Nilai Akhir</span>
+                            <span class="text-2xl font-black text-emerald-400 block tracking-tight">${total_nilai} / 100</span>
+                        </div>
+                        <button onclick="ulangKuis()" class="w-full bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-bold py-2 rounded-xl text-xs transition-all shadow-md mt-2">Ulangi Kuis</button>
+                    </div>`;
+                return;
+            }
+
+            const data_pertanyaan = bank_soal[nomor_soal];
+            const bar_progress = (nomor_soal / maks_soal) * 100;
+            const live_score = Math.round((point_benar / maks_soal) * 100);
+
+            let kuis_template = `
+                <div class="space-y-3 animasi-fade">
+                    <div class="flex justify-between items-center text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                        <span>Progress: Soal ${nomor_soal + 1}/${maks_soal}</span>
+                        <span class="text-blue-400 font-extrabold">Poin: ${live_score}</span>
+                    </div>
+                    <div class="w-full h-1 bg-black/50 rounded-full overflow-hidden border border-slate-900">
+                        <div class="h-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-all duration-300" style="width: ${bar_progress}%"></div>
+                    </div>
+                    <p class="text-slate-200 font-bold text-xs leading-normal pt-0.5">${data_pertanyaan.q}</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-1">`;
+            
+            data_pertanyaan.opsi.forEach((opsi, idx) => {
+                kuis_template += `<div data-idx="${idx}" class="item-opsi text-xs px-3 py-2.5 rounded-xl bg-black/20 border border-slate-800 text-slate-300 active:scale-[0.99] transition-all duration-200 cursor-pointer font-medium hover:border-slate-700">${opsi}</div>`;
+            });
+            kuis_template += `</div></div>`;
+            area.innerHTML = kuis_template;
+
+            area.querySelectorAll('.item-opsi').forEach(pilihan_box => {
+                pilihan_box.addEventListener('click', function() {
+                    if (kuis_lock) return; kuis_lock = true;
+                    const idx_terpilih = parseInt(this.dataset.idx);
+                    const betul = idx_terpilih === data_pertanyaan.jawaban;
+                    if (betul) point_benar++;
+
+                    area.querySelectorAll('.item-opsi').forEach((opt, i) => {
+                        opt.style.pointerEvents = 'none';
+                        if (i === data_pertanyaan.jawaban) {
+                            opt.className = "item-opsi text-xs px-3 py-2.5 rounded-xl bg-emerald-500/10 border-emerald-500 text-emerald-400 font-bold scale-[1.01] transition-all duration-200";
+                        } else if (i === idx_terpilih && !betul) {
+                            opt.className = "item-opsi text-xs px-3 py-2.5 rounded-xl bg-rose-500/10 border-rose-500 text-rose-400 font-bold transition-all duration-200";
+                        } else {
+                            opt.className = "item-opsi text-xs px-3 py-2.5 rounded-xl bg-black/10 border-slate-900 text-slate-600 opacity-30 transition-all duration-200";
+                        }
+                    });
+
+                    setTimeout(() => { nomor_soal++; kuis_lock = false; jalankanSistemKuis(); }, 700);
+                });
+            });
+        }
+
+        function ulangKuis() { nomor_soal = 0; point_benar = 0; kuis_lock = false; jalankanSistemKuis(); }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            muatKatalogGrid();
+            jalankanSistemKuis();
+            eksekusiKlikOrgan('otak');
+        });
+    </script>
+</body>
+</html>
